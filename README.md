@@ -1,269 +1,148 @@
-# 👕 Wardrobe Lab – Fashion MNIST Clothing Classification
+# Fashion Image Classification (KNN)
 
-A Machine Learning project that classifies clothing images into 10 different categories using the **K-Nearest Neighbors (KNN)** algorithm.
+A traditional machine-learning project with **two separate KNN models**:
 
-The project uses the Fashion MNIST dataset, OpenCV for image preprocessing, Scikit-learn for model training, and Streamlit for the interactive prediction interface.
+1. **Fashion MNIST baseline** — preserves the working pipeline: 28x28 grayscale images, resized to 14x14, normalized, flattened to 196 features, KNN (k=3, distance weighting, Euclidean distance).
+2. **Real-world product-image model** — trained separately from a Fashion Product Images dataset. Uses grayscale HOG features and KNN. It is not mixed with Fashion MNIST because the two image domains differ substantially.
 
-## 📌 Project Overview
+The Streamlit app lets you upload an image and select which trained model to use.
 
-Fashion image classification is a computer vision task where a machine learning model learns to recognize different types of clothing from images.
-
-In this project, I developed a KNN-based classification system that identifies clothing categories based on pixel-level image features.
-
-The trained model achieved **85.72% accuracy** on the complete Fashion MNIST test dataset containing 10,000 images.
-
-## 🎯 Project Objectives
-
-- Understand image classification using traditional machine learning.
-- Perform image preprocessing using OpenCV.
-- Implement the K-Nearest Neighbors algorithm.
-- Train and evaluate a machine learning model.
-- Build an interactive prediction application using Streamlit.
-
-## 📊 Dataset
-
-**Dataset:** Fashion MNIST
-
-**Source:** [Kaggle – Fashion MNIST](https://www.kaggle.com/datasets/zalando-research/fashionmnist)
-
-The dataset contains 70,000 grayscale images divided into:
-
-| Dataset | Number of Images |
-|---|---:|
-| Training | 60,000 |
-| Testing | 10,000 |
-| Total | 70,000 |
-
-Each image is originally 28 × 28 pixels and belongs to one of 10 clothing categories.
-
-### Clothing Categories
-
-| Label | Category |
-|---|---|
-| 0 | T-shirt/top |
-| 1 | Trouser |
-| 2 | Pullover |
-| 3 | Dress |
-| 4 | Coat |
-| 5 | Sandal |
-| 6 | Shirt |
-| 7 | Sneaker |
-| 8 | Bag |
-| 9 | Ankle boot |
-
-## ⚙️ Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| Python | Programming language |
-| Pandas | Dataset loading and handling |
-| NumPy | Numerical operations |
-| OpenCV | Image preprocessing |
-| Scikit-learn | KNN model training and evaluation |
-| Matplotlib | Data visualization |
-| Joblib | Saving and loading the trained model |
-| Streamlit | Interactive web application |
-
-## 🔄 Project Workflow
-
-1. Load the Fashion MNIST training and testing CSV files.
-2. Separate image pixel values and labels.
-3. Reshape the 784 pixel values into 28 × 28 images.
-4. Resize images to 14 × 14 using OpenCV.
-5. Normalize pixel values between 0 and 1.
-6. Flatten the processed images into 196 numerical features.
-7. Train the KNN classifier using the training dataset.
-8. Evaluate the trained model using the official test dataset.
-9. Save the trained model using Joblib.
-10. Use Streamlit to provide an interactive prediction interface.
-
-## 🤖 Machine Learning Model
-
-This project uses the **K-Nearest Neighbors (KNN)** classification algorithm.
-
-### Model Configuration
-
-- Algorithm: Brute Force
-- Number of neighbors (K): 3
-- Distance metric: Euclidean
-- Weighting: Distance-based
-- Parallel processing: Enabled using all available CPU cores
-
-The model compares a new image with training examples and predicts its category based on its nearest neighbors.
-
-## 📈 Model Evaluation
-
-The model was trained using all 60,000 training images and evaluated using all 10,000 official test images.
-
-### Final Result
-
-| Metric | Result |
-|---|---:|
-| Training Images | 60,000 |
-| Testing Images | 10,000 |
-| Test Accuracy | **85.72%** |
-| Number of Classes | 10 |
-
-### Class-wise F1 Scores
-
-| Category | F1-score |
-|---|---:|
-| T-shirt/top | 0.80 |
-| Trouser | 0.97 |
-| Pullover | 0.76 |
-| Dress | 0.89 |
-| Coat | 0.78 |
-| Sandal | 0.92 |
-| Shirt | 0.64 |
-| Sneaker | 0.92 |
-| Bag | 0.97 |
-| Ankle boot | 0.93 |
-
-The model performs particularly well on trousers, bags, sneakers, and ankle boots.
-
-Shirts, pullovers, coats, and T-shirts are more challenging because their visual features can be similar.
-
-## 🖥️ Streamlit Application
-
-The project includes an interactive Streamlit application called **Wardrobe Lab**.
-
-### Features
-
-- Upload clothing images.
-- Preview uploaded images.
-- Predict clothing categories using the trained KNN model.
-- Display the predicted category.
-- Show the top three KNN vote shares.
-- Display model information and evaluation accuracy.
-
-**Note:** The model was trained on centered, grayscale Fashion MNIST images. Predictions on ordinary real-world clothing photographs may be less reliable because those photographs have a different image distribution.
-
-## 📁 Project Structure
+## Folder structure
 
 ```text
-fashion_knn_complete/
-│
-├── data/
+fashion_knn/
+├── data/                         # Fashion MNIST CSV files
 │   ├── fashion-mnist_train.csv
 │   └── fashion-mnist_test.csv
-│
-├── models/
-│   └── fashion_knn.joblib
-│
-├── outputs/
-│   └── evaluation_summary.txt
-│
+├── datasets/
+│   └── fashion_product_images/   # Extract downloaded product dataset here
+│       ├── images/
+│       └── styles.csv
+├── models/                       # Trained .joblib files are saved here
+├── outputs/                      # Evaluation reports and confusion matrices
+├── test_images/                  # Your own images for manual testing
 ├── src/
 │   ├── __init__.py
 │   ├── config.py
 │   ├── data_utils.py
 │   ├── preprocessing.py
 │   ├── train_fashion_mnist.py
+│   ├── train_realworld.py
 │   └── evaluate.py
-│
 ├── app.py
-├── requirements.txt
-├── README.md
-└── .gitignore
+└── requirements.txt
 ```
 
-## 🚀 Installation and Setup
+## 1. Set up on Windows PowerShell
 
-### 1. Clone the repository
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-### 2. Navigate to the project folder
-
-```bash
-cd fashion_knn_complete
-```
-
-### 3. Create a virtual environment
-
-```bash
-python -m venv .venv
-```
-
-### 4. Activate the virtual environment
-
-Windows:
+Open the project root folder (`fashion_knn`) in VS Code terminal.
 
 ```powershell
-.venv\Scripts\activate
-```
-
-### 5. Install dependencies
-
-```bash
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 6. Download the dataset
-
-Download the Fashion MNIST CSV dataset from Kaggle:
-
-https://www.kaggle.com/datasets/zalando-research/fashionmnist
-
-Place the two CSV files inside the `data/` directory:
-
-```text
-data/
-├── fashion-mnist_train.csv
-└── fashion-mnist_test.csv
+If PowerShell blocks activation, run this once in that terminal:
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.venv\Scripts\Activate.ps1
 ```
 
-### 7. Train the model
+## 2. Add Fashion MNIST CSV files
 
-```bash
+Put the two existing Kaggle CSVs in `data/` with these exact names:
+
+- `fashion-mnist_train.csv`
+- `fashion-mnist_test.csv`
+
+Each CSV must have a `label` column and 784 pixel columns. Do not put the CSV files in `datasets/`.
+
+## 3. Train the preserved Fashion MNIST baseline
+
+From the project root:
+
+```powershell
 python -m src.train_fashion_mnist
 ```
 
-### 8. Evaluate the model
+The script trains on all 60,000 training rows and evaluates on the 10,000 test rows. It saves:
 
-```bash
-python -m src.evaluate --limit 0
+- `models/fashion_mnist_knn.joblib`
+- `outputs/fashion_mnist_classification_report.txt`
+- `outputs/fashion_mnist_confusion_matrix.png`
+
+The previously observed 85.72% accuracy belongs to your earlier run. A rerun may differ slightly if the dataset or settings differ, but with the same data and settings it should be reproducible.
+
+## 4. Add a real-world product image dataset
+
+Download and extract **Fashion Product Images (Small)** from Kaggle:
+https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small
+
+Place the extracted contents so the paths are:
+
+```text
+datasets/fashion_product_images/styles.csv
+datasets/fashion_product_images/images/
 ```
 
-### 9. Launch the Streamlit application
+The `images` folder should contain product image files named using the numeric `id` in `styles.csv` (for example `12345.jpg`). Do not rename the original image files or the CSV columns.
 
-```bash
+This project maps selected `articleType` values into the ten Fashion MNIST-style classes. Some product categories do not map cleanly and are intentionally skipped. The mapping is in `src/config.py`; inspect and adjust it if your dataset uses different category spellings.
+
+## 5. Train the separate real-world KNN model
+
+Start with at most 500 images per class to keep training manageable:
+
+```powershell
+python -m src.train_realworld --max-per-class 500
+```
+
+The script:
+- reads `styles.csv` and finds images by `id`;
+- maps `articleType` to one of ten target classes;
+- ignores unmapped categories and missing images;
+- extracts HOG features from 64x64 grayscale images;
+- creates a stratified train/test split;
+- trains KNN and reports held-out test performance.
+
+It saves:
+- `models/realworld_knn.joblib`
+- `outputs/realworld_classification_report.txt`
+- `outputs/realworld_confusion_matrix.png`
+
+If a class has too few examples, increase the dataset or lower the split/test requirements only after checking the class counts.
+
+## 6. Launch the Streamlit image prediction app
+
+```powershell
 streamlit run app.py
 ```
 
-The application will open in your browser.
+Open the local URL Streamlit prints in the terminal. Upload a JPG, JPEG, PNG or WEBP image. Choose the model whose training domain matches the image:
 
-## 📚 Key Learnings
+- **Fashion MNIST baseline:** best suited to Fashion MNIST-like small grayscale images. It is not expected to work reliably on arbitrary phone photos.
+- **Real-world product model:** use product/catalog-style clothing images similar to the dataset. It may still struggle with cluttered backgrounds, multiple objects, unusual viewpoints or clothing worn by a person.
 
-Through this project, I gained practical experience in:
+The app displays the predicted class and, where available, KNN neighbor vote proportions. These proportions are not calibrated probabilities or guaranteed confidence scores.
 
-- Understanding image classification problems.
-- Working with the Fashion MNIST dataset.
-- Image resizing, normalization, and reshaping.
-- Implementing KNN using Scikit-learn.
-- Evaluating classification models using accuracy, precision, recall, and F1-score.
-- Understanding classification errors through a confusion matrix.
-- Saving and loading trained machine learning models.
-- Deploying a machine learning application using Streamlit.
+## Important ML limitations
 
-## 🔮 Future Improvements
+- Do not combine Fashion MNIST and product images into one training matrix without a deliberate domain adaptation/feature design. They have different visual distributions.
+- A KNN classifier does not learn abstract visual concepts; it compares feature distances to stored training examples.
+- HOG captures local edge/shape patterns. It is a reasonable traditional-ML feature, not a guarantee of robust object recognition.
+- The model predicts one of the ten mapped classes. It cannot detect multiple garments or locate a garment in a full scene.
+- For reliable phone-photo inference, collect and label real-world images resembling the photos users will upload, and evaluate on a separate held-out set from that same domain.
 
-- Experiment with different K values and distance metrics.
-- Compare KNN with other traditional machine learning algorithms.
-- Improve classification of visually similar clothing categories.
-- Develop a dedicated dataset of real-world clothing photographs.
-- Improve preprocessing for real-world image prediction.
+## Troubleshooting
 
-## 👨‍💻 Author
+**FileNotFoundError for Fashion MNIST CSV:** check exact spelling and that the files are under `data/`.
 
-**Eswar Sai**
+**Real-world trainer says no mapped images:** verify `styles.csv`, `images/`, and that image filenames match the `id` column. Inspect `articleType` values and update `ARTICLE_TYPE_TO_CLASS` in `src/config.py`.
 
-Computer Science Engineering | Machine Learning | Python | Data Science
+**OpenCV cannot read an image:** confirm it is a supported image format and not corrupted.
 
----
+**Streamlit says no model found:** train the model you want to use before launching the app.
 
-⭐ If you find this project useful, consider giving the repository a star.
-
-**Disclaimer:** The reported 85.72% accuracy is measured on the Fashion MNIST test dataset. It does not represent measured accuracy on real-world clothing photographs.
+**Slow KNN training or prediction:** lower `--max-per-class` (for example 200) or reduce the training sample. KNN stores the training data and compares each query against stored feature vectors.
